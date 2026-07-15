@@ -140,6 +140,7 @@ For C/C++ build tools (`clangd`/Treesitter), install either:
 - **[rest.nvim](https://github.com/rest-nvim/rest.nvim)**: A fast Neovim HTTP client.
 - **[codediff.nvim](https://github.com/esmuellert/codediff.nvim)**: VSCode-style diff rendering for checking code changes.
 - **[gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim)**: Shows Git indicators in the sign column (added, changed, and removed lines).
+- **[markdown-preview.nvim](https://github.com/iamcco/markdown-preview.nvim)**: Real-time markdown preview in the browser.
 
 ## ⌨️ Keybindings
 
@@ -154,6 +155,7 @@ The leader key is set to `Space`.
 | `<leader>t`  | Open terminal                |
 | `<leader>r`  | Run `./run.sh` in terminal   |
 | `<leader>cd` | Show Code Diff (`:CodeDiff`) |
+| `<leader>mp` | Toggle Markdown Preview      |
 
 ### Git / Version Control (codediff.nvim)
 
@@ -198,6 +200,17 @@ The leader key is set to `Space`.
 | `<C-e>`     | Abort completion            |
 | `<C-f>`     | Scroll documentation (down) |
 | `<C-b>`     | Scroll documentation (up)   |
+
+## 📦 Installation & Troubleshooting
+
+### Markdown Preview Setup
+If the markdown preview does not start automatically, you may need to manually build the server dependencies. Run the following command in your terminal:
+
+```bash
+cd ~/.local/share/nvim/lazy/markdown-preview.nvim/app && npm install
+```
+
+After running this, restart Neovim and use `:MarkdownPreview` or `<leader>mp` in a markdown file.
 
 ## ⚙️ Custom Commands
 

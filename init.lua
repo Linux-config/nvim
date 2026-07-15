@@ -187,6 +187,18 @@ require("lazy").setup({
       require("gitsigns").setup()
     end,
   },
+
+  -- Markdown Preview
+  {
+    "iamcco/markdown-preview.nvim",
+    cmd = { "MarkdownPreviewToggle", "MarkdownPreview", "MarkdownPreviewStop" },
+    ft = { "markdown" },
+    build = "cd app && npm install",
+    init = function()
+      vim.g.mkdp_browser = 'brave-browser'
+      vim.g.mkdp_echo_preview_url = 1
+    end,
+  },
 })
 
 require("config.lsp")
@@ -215,6 +227,7 @@ vim.keymap.set("n", "<leader>w", ":w<CR>", { desc = "Save file" })
 vim.keymap.set("n", "<leader>q", ":q<CR>", { desc = "Quit" })
 vim.keymap.set("n", "<leader>r", ":terminal ./run.sh<CR>", { desc = "Run script in terminal" })
 vim.keymap.set("n", "<leader>cd", ":CodeDiff<CR>", { desc = "Show Code Diff" })
+vim.keymap.set("n", "<leader>mp", ":MarkdownPreviewToggle<CR>", { desc = "Toggle Markdown Preview" })
 
 -- Enable virtual text for diagnostics
 vim.diagnostic.config({
