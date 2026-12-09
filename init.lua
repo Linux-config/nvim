@@ -44,7 +44,7 @@ require("lazy").setup({
   -- Fuzzy finder
   {
     "nvim-telescope/telescope.nvim",
-    tag = "0.1.x",
+    -- master (0.2.x) is required for Neovim 0.10+; "0.1.x" is a branch, not a tag.
     dependencies = { "nvim-lua/plenary.nvim" },
     config = function()
       local builtin = require("telescope.builtin")
@@ -101,7 +101,7 @@ require("lazy").setup({
     build = ":TSUpdate",
     config = function()
       require("nvim-treesitter.configs").setup({
-        ensure_installed = { "markdown", "lua", "vim", "verilog" },
+        ensure_installed = { "markdown", "lua", "vim", "vimdoc", "verilog" },
         highlight = {
           enable = true, -- Enable syntax highlighting
         },
@@ -198,7 +198,7 @@ require("lazy").setup({
     "iamcco/markdown-preview.nvim",
     cmd = { "MarkdownPreviewToggle", "MarkdownPreview", "MarkdownPreviewStop" },
     ft = { "markdown" },
-    build = "cd app && npm install",
+    build = "cd app && npx --yes yarn install",
     init = function()
       vim.g.mkdp_browser = 'brave-browser'
       vim.g.mkdp_echo_preview_url = 1
