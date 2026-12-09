@@ -101,7 +101,7 @@ require("lazy").setup({
     build = ":TSUpdate",
     config = function()
       require("nvim-treesitter.configs").setup({
-        ensure_installed = { "markdown", "lua", "vim", "vimdoc", "verilog" },
+        ensure_installed = { "markdown", "lua", "vim", "vimdoc", "verilog", "rust" },
         highlight = {
           enable = true, -- Enable syntax highlighting
         },
@@ -284,6 +284,29 @@ vim.api.nvim_create_autocmd("FileType", {
     vim.opt.expandtab = true
   end,
   group = vim.api.nvim_create_augroup("CustomTabSettings", { clear = true }),
+})
+
+-- Rust settings and keymaps
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "rust",
+  callback = function()
+    vim.opt.tabstop = 4
+    vim.opt.shiftwidth = 4
+    vim.opt.expandtab = true
+    vim.keymap.set("n", "<leader>rc", ":terminal cargo check<CR>", { buffer = true, desc = "Cargo check" })
+    vim.keymap.set("n", "<leader>rb", ":terminal cargo build<CR>", { buffer = true, desc = "Cargo build" })
+    vim.keymap.set("n", "<leader>rr", ":terminal cargo run<CR>", { buffer = true, desc = "Cargo run" })
+    vim.keymap.set("n", "<leader>rt", ":terminal cargo test<CR>", { buffer = true, desc = "Cargo test" })
+    vim.keymap.set("n", "<leader>rf", function()
+      vim.lsp.buf.format({
+        async = true,
+        filter = function(format_client)
+          return format_client.name == 'rust_analyzer'
+        end,
+      })
+    end, { buffer = true, desc = "Format Rust (rustfmt)" })
+  end,
+  group = vim.api.nvim_create_augroup("RustSettings", { clear = true }),
 })
 
 vim.api.nvim_set_hl(0, "Normal", { bg = "none" })

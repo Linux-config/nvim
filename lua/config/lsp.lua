@@ -22,6 +22,7 @@ require('mason-lspconfig').setup({
     'clangd',
     'pyright',
     'verible',
+    'rust_analyzer',
   },
   handlers = {
     -- Configure ts_ls to start automatically for projects with package.json
@@ -151,6 +152,44 @@ require('mason-lspconfig').setup({
                 end,
               })
             end, {buffer = bufnr, desc = 'Format Verilog/SystemVerilog'})
+          end,
+        })
+      elseif server_name == "rust_analyzer" then
+        lspconfig.rust_analyzer.setup({
+          settings = {
+            ['rust-analyzer'] = {
+              check = {
+                command = "clippy",
+              },
+              cargo = {
+                allFeatures = true,
+              },
+              inlayHints = {
+                bindingModeHints = { enable = false },
+                chainingHints = { enable = true },
+                closingBraceHints = { enable = true, minLines = 25 },
+                closureReturnTypeHints = { enable = "always" },
+                lifetimeElisionHints = { enable = "always", useParameterNames = true },
+                maxLength = 25,
+                parameterHints = { enable = true },
+                reborrowHints = { enable = "always" },
+                renderColons = { enable = true },
+                typeHints = { enable = true, hideClosureInitialization = false, hideNamedConstructor = false },
+              },
+            },
+          },
+          capabilities = require('cmp_nvim_lsp').default_capabilities(),
+          on_attach = function(client, bufnr)
+            lsp_zero.default_keymaps({buffer = bufnr})
+            vim.keymap.set('n', '<leader>rf', function()
+              vim.lsp.buf.format({
+                async = true,
+                bufnr = bufnr,
+                filter = function(format_client)
+                  return format_client.name == 'rust_analyzer'
+                end,
+              })
+            end, {buffer = bufnr, desc = 'Format Rust (rustfmt)'})
           end,
         })
       else

@@ -18,12 +18,13 @@ Install these before first launch:
 ### Language Server prerequisites (for this config)
 
 This config installs these LSPs through Mason:
-`jdtls`, `ts_ls`, `eslint`, `intelephense`, `tailwindcss`, `html`, `cssls`, `clangd`, `pyright`, `verible`.
+`jdtls`, `ts_ls`, `eslint`, `intelephense`, `tailwindcss`, `html`, `cssls`, `clangd`, `pyright`, `verible`, `rust_analyzer`.
 
 Install runtimes used by those servers:
 
 - `node` + `npm` (TypeScript/ESLint/Tailwind/CSS/HTML/Intelephense/Pyright toolchain usage)
 - `java` (17+ recommended, required for `jdtls`)
+- `rust` / `rustup` (required for Rust development; `rust_analyzer` is installed via Mason)
 
 > Note: `jdtls` in this config is currently set up with Linux-specific paths (`/home/angelo/.../config_linux`).
 > If you are on macOS or Windows, update those paths in `lua/config/lsp.lua` before expecting Java LSP to work.
@@ -39,7 +40,7 @@ git clone <your-repo-url> nvim-config
 Example install command (Debian/Ubuntu):
 
 ```bash
-sudo apt update && sudo apt install -y neovim git ripgrep curl build-essential make nodejs npm openjdk-17-jdk
+sudo apt update && sudo apt install -y neovim git ripgrep curl build-essential make nodejs npm openjdk-17-jdk rustc cargo
 ```
 
 1. Back up your current Neovim config (optional):
@@ -157,6 +158,18 @@ The leader key is set to `Space`.
 | `<leader>r`  | Run `./run.sh` in terminal   |
 | `<leader>cd` | Show Code Diff (`:CodeDiff`) |
 | `<leader>mp` | Toggle Markdown Preview      |
+
+### Rust
+
+| Key          | Action                 |
+| ------------ | ---------------------- |
+| `<leader>rc` | `cargo check` (clippy) |
+| `<leader>rb` | `cargo build`          |
+| `<leader>rr` | `cargo run`            |
+| `<leader>rt` | `cargo test`           |
+| `<leader>rf` | Format with rustfmt    |
+
+Rust buffers also get `rust_analyzer` LSP (hover, go-to-definition, rename, inlay hints, clippy diagnostics on save) and Treesitter highlighting.
 
 ### Git / Version Control (codediff.nvim)
 
