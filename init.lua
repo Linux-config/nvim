@@ -95,23 +95,12 @@ require("lazy").setup({
     opts = {},
   },
 
-  -- Treesitter
+  -- Treesitter ("main" branch: required for Neovim 0.12+)
   {
     "nvim-treesitter/nvim-treesitter",
+    branch = "main",
+    lazy = false,
     build = ":TSUpdate",
-    config = function()
-      require("nvim-treesitter.configs").setup({
-        ensure_installed = { "markdown", "lua", "vim", "vimdoc", "verilog", "rust" },
-        highlight = {
-          enable = true, -- Enable syntax highlighting
-        },
-        indent = {
-          enable = true, -- Enable Treesitter-based indentation
-        },
-      })
-      -- The Verilog parser also handles SystemVerilog syntax.
-      vim.treesitter.language.register("verilog", { "systemverilog" })
-    end,
   },
 
   -- Statusline
@@ -204,6 +193,35 @@ require("lazy").setup({
       vim.g.mkdp_echo_preview_url = 1
     end,
   },
+})
+
+-- nvim-treesitter ("main" branch) for Neovim 0.12+.
+-- Parsers and queries install into stdpath('data')/site, which is already on
+-- 'runtimepath'. This call is a no-op once the parsers are installed.
+require("nvim-treesitter").install({
+  "markdown",
+  "markdown_inline",
+  "lua",
+  "vim",
+  "vimdoc",
+  "systemverilog",
+  "rust",
+})
+
+-- The SystemVerilog parser also handles Verilog (.v/.vh) syntax.
+vim.treesitter.language.register("systemverilog", { "verilog" })
+
+-- Enable treesitter highlighting (and experimental treesitter indent) per filetype.
+vim.api.nvim_create_autocmd("FileType", {
+  group = vim.api.nvim_create_augroup("TSFeatures", { clear = true }),
+  callback = function()
+    pcall(vim.treesitter.start)
+    local ok, parser = pcall(vim.treesitter.get_parser, 0)
+    local lang = ok and parser and vim.treesitter.language.get_lang(vim.bo.filetype)
+    if lang and vim.treesitter.query.get(lang, "indents") then
+      vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+    end
+  end,
 })
 
 require("config.lsp")
