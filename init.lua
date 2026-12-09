@@ -92,7 +92,11 @@ require("lazy").setup({
   {
     "lukas-reineke/indent-blankline.nvim",
     main = "ibl",
-    opts = {},
+    -- scope.enabled = false avoids a crash in Neovim nightly's async treesitter
+    -- parser (node:range() on a nil node) triggered by ibl's CursorMoved refresh.
+    opts = {
+      scope = { enabled = false },
+    },
   },
 
   -- Treesitter
@@ -104,6 +108,10 @@ require("lazy").setup({
         ensure_installed = { "markdown", "lua", "vim", "vimdoc", "verilog", "rust" },
         highlight = {
           enable = true, -- Enable syntax highlighting
+          -- Disable treesitter highlighting for markdown on Neovim nightly:
+          -- the async treesitter parser has a core bug (node:range() on a nil
+          -- node during injection processing) that crashes on CursorMoved.
+          disable = { "markdown" },
         },
         indent = {
           enable = true, -- Enable Treesitter-based indentation
