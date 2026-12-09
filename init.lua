@@ -44,7 +44,7 @@ require("lazy").setup({
   -- Fuzzy finder
   {
     "nvim-telescope/telescope.nvim",
-    tag = "0.1.x",
+    -- master (0.2.x) is required for Neovim 0.10+; "0.1.x" is a branch, not a tag.
     dependencies = { "nvim-lua/plenary.nvim" },
     config = function()
       local builtin = require("telescope.builtin")
@@ -82,6 +82,9 @@ require("lazy").setup({
   -- Autocompletion
   { "hrsh7th/nvim-cmp" },
   { "hrsh7th/cmp-nvim-lsp" },
+  { "hrsh7th/cmp-buffer" },
+  { "hrsh7th/cmp-path" },
+  { "hrsh7th/cmp-cmdline" },
   { "L3MON4D3/LuaSnip" },
   { "saadparwaiz1/cmp_luasnip" },
 
@@ -98,7 +101,7 @@ require("lazy").setup({
     build = ":TSUpdate",
     config = function()
       require("nvim-treesitter.configs").setup({
-        ensure_installed = { "markdown", "lua", "vim" }, -- Install markdown and other common parsers
+        ensure_installed = { "markdown", "lua", "vim", "vimdoc", "verilog" },
         highlight = {
           enable = true, -- Enable syntax highlighting
         },
@@ -106,6 +109,8 @@ require("lazy").setup({
           enable = true, -- Enable Treesitter-based indentation
         },
       })
+      -- The Verilog parser also handles SystemVerilog syntax.
+      vim.treesitter.language.register("verilog", { "systemverilog" })
     end,
   },
 
@@ -193,7 +198,7 @@ require("lazy").setup({
     "iamcco/markdown-preview.nvim",
     cmd = { "MarkdownPreviewToggle", "MarkdownPreview", "MarkdownPreviewStop" },
     ft = { "markdown" },
-    build = "cd app && npm install",
+    build = "cd app && npx --yes yarn install",
     init = function()
       vim.g.mkdp_browser = 'brave-browser'
       vim.g.mkdp_echo_preview_url = 1
@@ -204,6 +209,14 @@ require("lazy").setup({
 require("config.lsp")
 require("config.cmp")
 vim.cmd('colorscheme tokyonight')
+
+-- Ensure Verilog header files use a HDL filetype even on older Neovim versions.
+vim.filetype.add({
+  extension = {
+    vh = "verilog",
+    svh = "systemverilog",
+  },
+})
 
 -- Basic Neovim settings
 vim.opt.nu = true
@@ -286,4 +299,3 @@ local nvim_tree_groups = { "NvimTreeNormal", "NvimTreeNormalNC", "NvimTreeWinSep
 for _, group in ipairs(nvim_tree_groups) do
     vim.api.nvim_set_hl(0, group, { bg = "none" })
 end
-
