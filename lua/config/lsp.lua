@@ -21,6 +21,7 @@ require('mason-lspconfig').setup({
     'cssls',
     'clangd',
     'pyright',
+    'verible',
   },
   handlers = {
     -- Configure ts_ls to start automatically for projects with package.json
@@ -130,6 +131,27 @@ require('mason-lspconfig').setup({
           init_options = {
             bundles = {},
           },
+        })
+      elseif server_name == "verible" then
+        lspconfig.verible.setup({
+          cmd = { 'verible-verilog-ls', '--rules_config_search' },
+          root_dir = function(fname)
+            return lspconfig.util.root_pattern('verible.filelist', '.git')(fname)
+              or vim.fs.dirname(fname)
+          end,
+          capabilities = require('cmp_nvim_lsp').default_capabilities(),
+          on_attach = function(_, bufnr)
+            lsp_zero.default_keymaps({buffer = bufnr})
+            vim.keymap.set('n', '<leader>vf', function()
+              vim.lsp.buf.format({
+                async = true,
+                bufnr = bufnr,
+                filter = function(format_client)
+                  return format_client.name == 'verible'
+                end,
+              })
+            end, {buffer = bufnr, desc = 'Format Verilog/SystemVerilog'})
+          end,
         })
       else
         lsp_zero.default_setup()

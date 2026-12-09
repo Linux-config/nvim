@@ -82,6 +82,9 @@ require("lazy").setup({
   -- Autocompletion
   { "hrsh7th/nvim-cmp" },
   { "hrsh7th/cmp-nvim-lsp" },
+  { "hrsh7th/cmp-buffer" },
+  { "hrsh7th/cmp-path" },
+  { "hrsh7th/cmp-cmdline" },
   { "L3MON4D3/LuaSnip" },
   { "saadparwaiz1/cmp_luasnip" },
 
@@ -98,7 +101,7 @@ require("lazy").setup({
     build = ":TSUpdate",
     config = function()
       require("nvim-treesitter.configs").setup({
-        ensure_installed = { "markdown", "lua", "vim" }, -- Install markdown and other common parsers
+        ensure_installed = { "markdown", "lua", "vim", "verilog" },
         highlight = {
           enable = true, -- Enable syntax highlighting
         },
@@ -106,6 +109,8 @@ require("lazy").setup({
           enable = true, -- Enable Treesitter-based indentation
         },
       })
+      -- The Verilog parser also handles SystemVerilog syntax.
+      vim.treesitter.language.register("verilog", { "systemverilog" })
     end,
   },
 
@@ -205,6 +210,14 @@ require("config.lsp")
 require("config.cmp")
 vim.cmd('colorscheme tokyonight')
 
+-- Ensure Verilog header files use a HDL filetype even on older Neovim versions.
+vim.filetype.add({
+  extension = {
+    vh = "verilog",
+    svh = "systemverilog",
+  },
+})
+
 -- Basic Neovim settings
 vim.opt.nu = true
 vim.opt.relativenumber = true
@@ -286,4 +299,3 @@ local nvim_tree_groups = { "NvimTreeNormal", "NvimTreeNormalNC", "NvimTreeWinSep
 for _, group in ipairs(nvim_tree_groups) do
     vim.api.nvim_set_hl(0, group, { bg = "none" })
 end
-

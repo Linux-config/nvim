@@ -18,7 +18,7 @@ Install these before first launch:
 ### Language Server prerequisites (for this config)
 
 This config installs these LSPs through Mason:
-`jdtls`, `ts_ls`, `eslint`, `intelephense`, `tailwindcss`, `html`, `cssls`, `clangd`, `pyright`.
+`jdtls`, `ts_ls`, `eslint`, `intelephense`, `tailwindcss`, `html`, `cssls`, `clangd`, `pyright`, `verible`.
 
 Install runtimes used by those servers:
 
@@ -134,6 +134,7 @@ For C/C++ build tools (`clangd`/Treesitter), install either:
 - **[mason.nvim](https://github.com/williamboman/mason.nvim)**: Portable package manager for LSP servers, DAP servers, linters, and formatters.
 - **[nvim-cmp](https://github.com/hrsh7th/nvim-cmp)**: Completion engine with support for LSP, snippets, and paths.
 - **[LuaSnip](https://github.com/L3MON4D3/LuaSnip)**: Snippet engine for Neovim.
+- **[cmp-buffer](https://github.com/hrsh7th/cmp-buffer)** and **[cmp-path](https://github.com/hrsh7th/cmp-path)**: Buffer-word and filesystem path suggestions.
 
 ### Utilities
 
@@ -215,6 +216,17 @@ After running this, restart Neovim and use `:MarkdownPreview` or `<leader>mp` in
 ## ⚙️ Custom Commands
 
 - `:SetTabAmount <number>`: Sets `tabstop` and `shiftwidth` to the specified number.
+
+## 🧩 Verilog and SystemVerilog
+
+- `.v` and `.vh` files use the Verilog filetype; `.sv` and `.svh` files use SystemVerilog.
+- Treesitter installs the Verilog parser for syntax highlighting, including SystemVerilog files.
+- Mason installs Verible, which provides live syntax/lint diagnostics and LSP formatting. If it is not installed automatically, run `:MasonInstall verible` and restart Neovim.
+- `nvim-cmp` suggests words from the current buffer even when no language server completion is available. Press `<C-Space>` to open the completion menu.
+- `<leader>vf` formats the current HDL buffer through Verible.
+- For project-wide symbol lookup, add a `verible.filelist` at the project root with one source file path per line.
+
+Verible covers editing, diagnostics, and formatting. Compile and simulation commands depend on the project toolchain (for example, Icarus Verilog or Verilator); run the project's own build command from Neovim's terminal.
 
 ## 📝 Features
 
